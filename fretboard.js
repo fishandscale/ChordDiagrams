@@ -121,16 +121,28 @@ export function searchFingerings(notes, bass) {
 
   results.sort((a, b) => b.score - a.score);
 
-  const unique = [];
-  const seen = new Set();
+  const byPosition = new Map();
   for (const r of results) {
-    const key = r.frets.map(f => f ?? 'x').join(',');
-    if (!seen.has(key)) {
-      seen.add(key);
-      unique.push(r);
+    const maxFret = Math.max(...r.frets.filter(f => f !== null), 0);
+    const pos = getPositionName(maxFret);
+    if (!byPosition.has(pos)) byPosition.set(pos, []);
+    byPosition.get(pos).push(r);
+  }
+
+  const unique = [];
+  for (const [, items] of byPosition) {
+    for (let i = 0; i < Math.min(3, items.length); i++) {
+      unique.push(items[i]);
     }
-    if (unique.length >= 8) break;
   }
 
   return unique;
+}
+
+function getPositionName(maxFret) {
+  if (maxFret === 0) return 'Open';
+  if (maxFret <= 4) return '1. Lage';
+  if (maxFret <= 8) return '5. Lage';
+  if (maxFret <= 12) return '9. Lage';
+  return 'Höhere Lage';
 }
