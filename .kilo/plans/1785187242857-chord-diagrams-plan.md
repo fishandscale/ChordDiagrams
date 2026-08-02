@@ -52,6 +52,15 @@ app.js
   └── renderer.js          — SVG-Diagramme erzeugen
 ```
 
+## Iterative Umsetzungsschritte
+1. Projektgerüst: `index.html`, `style.css`, `app.js`
+2. Akkord-Parser + Tonlehre (einfache Akkorde: C, D, Am…)
+3. Griffbrett-Modell (Standardstimmung, Töne pro Saite/Bund)
+4. Griff-Suche + Bewertung (Spielbarkeit, Sortierung)
+5. SVG-Renderer (Diagramme mit Saiten, Bünden, X/O, Punkten)
+6. Integration + Feinschliff (Eingabe-Listener, Fehlerbehandlung)
+7. Manuelle Validierung (gängige + komplexe Akkorde)
+
 ## Validierung
 - Manuelles Testen mit gängigen Akkorden: C, D, E, A, G, Am, Em, Dm, F, F#m, B7, Cmaj7, Am7, Dm7, G7, C/G
 - Edge Cases: Akkorde mit Erweiterungen (Cmaj9, F#m11), sus-Chords, Slash-Chords
